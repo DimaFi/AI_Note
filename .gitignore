@@ -9,3 +9,4 @@ attachments/
 *.sqlite
 *.sqlite-journal
 *.log
+*.tsbuildinfo
