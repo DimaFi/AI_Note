@@ -1,0 +1,11 @@
+node_modules/
+dist/
+apps/**/dist/
+packages/**/dist/
+.ai-note/
+attachments/
+*.db
+*.db-journal
+*.sqlite
+*.sqlite-journal
+*.log

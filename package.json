@@ -1,0 +1,25 @@
+{
+  "name": "ai-note",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "tsc -b packages/core packages/storage-sqlite packages/storage-vault packages/sync-local packages/sync-server packages/ai-openai-compatible packages/sharing-public-link apps/server apps/desktop",
+    "postbuild": "node scripts/copy-assets.cjs",
+    "copy:assets": "node scripts/copy-assets.cjs",
+    "typecheck": "tsc -b packages/core packages/storage-sqlite packages/storage-vault packages/sync-local packages/sync-server packages/ai-openai-compatible packages/sharing-public-link apps/server apps/desktop --pretty false",
+    "rebuild:electron": "node scripts/rebuild-electron.cjs",
+    "start": "npm run build && node scripts/start-all.cjs",
+    "start:all": "node scripts/start-all.cjs",
+    "start:server": "npm run rebuild:electron && node scripts/run-electron-node.cjs apps/server/dist/index.js",
+    "start:desktop": "npm run rebuild:electron && electron apps/desktop/dist/electron.js"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.6",
+    "@types/node": "^20.11.30",
+    "@types/express": "^4.17.21",
+    "typescript": "^5.4.0"
+  }
+}

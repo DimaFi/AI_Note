@@ -1,0 +1,16 @@
+{
+  "name": "@ai-note/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/electron.js",
+  "dependencies": {
+    "@ai-note/core": "0.1.0",
+    "@ai-note/sharing-public-link": "0.1.0",
+    "@ai-note/storage-sqlite": "0.1.0",
+    "@ai-note/sync-local": "0.1.0",
+    "@ai-note/ai-openai-compatible": "0.1.0",
+    "@ai-note/sync-server": "0.1.0",
+    "electron": "^30.0.0"
+  }
+}

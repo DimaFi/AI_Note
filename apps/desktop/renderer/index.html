@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Note</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div id="brand-title" class="brand">AI Note</div>
+        <div class="workspace">
+          <select id="workspace-select"></select>
+          <button id="workspace-add">New workspace</button>
+          <button id="workspace-add-child">New sub-workspace</button>
+        </div>
+        <div class="actions">
+          <button id="sync-button">Sync</button>
+          <button id="ai-index">Index AI</button>
+          <span id="ai-status" class="pill">AI: ...</span>
+          <button id="settings-button">Settings</button>
+          <select id="lang-select" class="lang-select">
+            <option value="en">EN</option>
+            <option value="ru">RU</option>
+          </select>
+        </div>
+        <div class="search">
+          <select id="search-mode">
+            <option value="auto">Auto</option>
+            <option value="text">Text</option>
+            <option value="semantic">Semantic</option>
+          </select>
+          <input id="search-input" placeholder="Search notes, notebooks, contacts" />
+          <button id="search-button">Search</button>
+        </div>
+      </header>
+      <div class="content">
+        <aside class="sidebar">
+          <div id="sidebar-brand" class="sidebar-brand">AI NOTE</div>
+          <div id="sidebar-workspace-name" class="sidebar-workspace-name" aria-hidden="true"></div>
+          <div class="sidebar-header">
+            <h2 id="heading-structure">Structure</h2>
+            <div class="sidebar-actions">
+              <button id="new-notebook">New notebook</button>
+              <button id="new-page">New page</button>
+            </div>
+          </div>
+          <div id="tree" class="tree"></div>
+        </aside>
+        <main class="main">
+          <section class="editor">
+            <div class="editor-header">
+              <input id="page-title" placeholder="Untitled page" />
+              <div class="editor-actions">
+                <button id="save-page">Save</button>
+                <button id="delete-page" class="danger">Delete</button>
+              </div>
+            </div>
+            <textarea id="page-body" placeholder="Write your notes..." spellcheck="false"></textarea>
+          </section>
+          <section class="panel">
+            <div class="panel-header">
+              <h3 id="heading-attachments">Attachments</h3>
+              <div class="panel-actions">
+                <button id="add-file">Add file</button>
+                <button id="add-link">Add link</button>
+              </div>
+            </div>
+            <div id="attachments-list" class="list"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-header">
+              <h3 id="heading-contacts">Contacts</h3>
+              <button id="add-contact">Add contact</button>
+            </div>
+            <div id="contacts-list" class="list"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-header">
+              <h3 id="heading-share">Share</h3>
+              <button id="share-page">Create public link</button>
+            </div>
+            <div id="share-list" class="list"></div>
+          </section>
+        </main>
+        <aside class="sidepanel">
+          <section class="panel">
+            <div class="panel-header">
+              <h3 id="heading-search-results">Search results</h3>
+            </div>
+            <div id="search-results" class="list"></div>
+          </section>
+        </aside>
+      </div>
+    </div>
+    <div id="settings-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="settings-title">Settings</h2>
+          <button id="settings-close">Close</button>
+        </div>
+        <div class="modal-body">
+          <div class="field">
+            <label id="label-db">Database file</label>
+            <div class="field-row">
+              <input id="settings-db-path" placeholder="ai-note.db" />
+              <button id="settings-db-browse">Browse</button>
+            </div>
+          </div>
+          <div class="field">
+            <label id="label-attachments">Attachments folder</label>
+            <div class="field-row">
+              <input id="settings-attachments-path" placeholder="attachments/" />
+              <button id="settings-attachments-browse">Browse</button>
+            </div>
+          </div>
+          <div class="field">
+            <label id="label-sync-mode">Sync mode</label>
+            <select id="settings-sync-mode">
+              <option value="server">Server</option>
+              <option value="local">Local only</option>
+            </select>
+          </div>
+          <div class="field">
+            <label id="label-sync-base">Sync server URL</label>
+            <input id="settings-sync-base" placeholder="http://localhost:4242" />
+          </div>
+          <div class="field">
+            <label id="label-share-base">Share base URL</label>
+            <input id="settings-share-base" placeholder="http://localhost:4242" />
+          </div>
+          <div class="field">
+            <label id="label-auto-sync">Auto sync</label>
+            <div class="field-row">
+              <input id="settings-auto-sync" type="checkbox" />
+              <input id="settings-sync-interval" type="number" min="10" step="5" />
+              <span id="settings-sync-hint" class="hint">sec</span>
+            </div>
+          </div>
+          <div class="field">
+            <label id="label-ai-base">AI base URL</label>
+            <input id="settings-ai-base" placeholder="http://localhost:1234" />
+          </div>
+          <div class="field">
+            <label id="label-ai-model">AI model</label>
+            <input id="settings-ai-model" placeholder="text-embedding-3-small" />
+          </div>
+          <div class="field">
+            <label id="label-device-id">Device ID</label>
+            <input id="settings-device-id" readonly />
+          </div>
+          <div id="settings-warning" class="warning hidden">
+            Changes will take effect after restart.
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button id="settings-save">Save</button>
+        </div>
+      </div>
+    </div>
+    <div id="prompt-modal" class="modal hidden">
+      <div class="modal-content prompt">
+        <div class="modal-header">
+          <h2 id="prompt-title">Prompt</h2>
+        </div>
+        <div class="modal-body">
+          <input id="prompt-input" />
+        </div>
+        <div class="modal-actions">
+          <button id="prompt-cancel">Cancel</button>
+          <button id="prompt-ok">OK</button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="./renderer.js"></script>
+  </body>
+</html>
